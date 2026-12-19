@@ -1,0 +1,17 @@
+{
+  "titre": "Système de gestion de l'ENSIASD Taroudant sous Odoo",
+  "sous_titre": "Projet de fin de module ERP - Migration, paramétrage et module de résumé de cours par IA",
+  "annee": "2026-2027",
+  "encadrant": "À compléter",
+  "lien_code_source": "https://github.com/VOTRE-COMPTE/projet-erp-ensiasd",
+  "membres": [
+    {"nom": "Membre 1 (à compléter)", "taches": "Cadrage et analyse des besoins, conception, rédaction du rapport, conduite du changement", "pourcentage": 33},
+    {"nom": "Membre 2 (à compléter)", "taches": "Données Excel, nettoyage, migration (ETL), contrôle qualité, tests et recette", "pourcentage": 33},
+    {"nom": "Membre 3 (à compléter)", "taches": "Module Odoo personnalisé, intégration IA, évaluation des résumés, droits d'accès", "pourcentage": 34}
+  ],
+  "recette_resultats": {
+    "T01": "Réussi", "T02": "Réussi", "T03": "Réussi", "T04": "Réussi",
+    "T05": "À exécuter", "T06": "À exécuter", "T07": "À exécuter", "T08": "À exécuter",
+    "T09": "À exécuter", "T10": "À exécuter", "T11": "À exécuter", "T12": "À exécuter"
+  }
+}

@@ -1,0 +1,30 @@
+Cours M234 - Progiciels de gestion intégrée (ERP)
+Chapitre 1 : Introduction aux ERP
+
+1. Définition
+Un ERP (Enterprise Resource Planning) est un progiciel de gestion intégrée qui regroupe dans un système unique les principales fonctions de l'entreprise : comptabilité, achats, ventes, stocks, production et ressources humaines. Toutes les applications partagent une base de données commune, ce qui évite la ressaisie et les incohérences entre services.
+
+2. Avant et après l'ERP
+Avant l'ERP, chaque service possède son propre logiciel ou ses propres fichiers Excel. Les données sont dupliquées, les mises à jour sont manuelles et la direction n'a pas de vision globale. Avec un ERP, une commande saisie par le commercial déclenche automatiquement la réservation du stock, la facturation et l'écriture comptable.
+
+3. Caractéristiques principales
+- Intégration : un seul système et une seule base de données.
+- Modularité : on active uniquement les modules utiles (ventes, stock, RH, comptabilité).
+- Paramétrage : l'ERP est adapté aux processus de l'entreprise sans développement lourd.
+- Temps réel : les indicateurs sont à jour dès qu'une opération est saisie.
+- Contrôle des accès : des rôles et des droits limitent ce que chaque utilisateur peut voir ou modifier.
+
+4. Les principaux ERP du marché
+SAP et Oracle visent les grandes entreprises. Microsoft Dynamics cible les structures moyennes. Odoo est un ERP open source modulaire, disponible en édition Community (gratuite, licence LGPL) et en édition Enterprise (payante). Odoo est écrit en Python et utilise PostgreSQL comme base de données.
+
+5. Architecture d'Odoo
+Odoo suit une architecture à trois niveaux : le client web (navigateur), le serveur d'applications Python et la base PostgreSQL. Chaque fonctionnalité est un module qui contient des modèles (classes Python), des vues (fichiers XML), des règles de sécurité et des données. Le mapping objet-relationnel (ORM) d'Odoo transforme chaque modèle en table PostgreSQL.
+
+6. Méthodologie de déploiement
+Un projet ERP suit généralement six étapes : cadrage et analyse des besoins, conception, paramétrage, migration des données, tests et recette, déploiement avec conduite du changement. Environ 70 % des échecs de projets ERP viennent de facteurs humains (résistance au changement, formation insuffisante) plutôt que de la technique.
+
+7. Migration des données
+La migration comprend l'extraction des anciennes données, le nettoyage (doublons, formats, valeurs manquantes), le mapping vers le nouveau modèle, l'import et le contrôle de qualité. Les lignes rejetées doivent être tracées et corrigées.
+
+8. Points à retenir
+Un ERP centralise les données et les processus. Le choix d'un ERP dépend de la taille de l'entreprise, du budget et du besoin de personnalisation. La réussite d'un projet repose autant sur la conduite du changement que sur la technologie.

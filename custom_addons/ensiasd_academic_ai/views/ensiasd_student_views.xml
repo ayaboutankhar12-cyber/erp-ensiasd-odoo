@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ensiasd_student_list" model="ir.ui.view">
+        <field name="name">ensiasd.student.list</field>
+        <field name="model">ensiasd.student</field>
+        <field name="arch" type="xml">
+            <list string="Étudiants">
+                <field name="student_code"/>
+                <field name="name"/>
+                <field name="filiere_id"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="assignment_status"/>
+                <field name="average_score"/>
+                <field name="validated_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ensiasd_student_form" model="ir.ui.view">
+        <field name="name">ensiasd.student.form</field>
+        <field name="model">ensiasd.student</field>
+        <field name="arch" type="xml">
+            <form string="Étudiant">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Nom complet"/></h1>
+                    </div>
+                    <group>
+                        <group string="Identité académique">
+                            <field name="student_code"/>
+                            <field name="last_name"/>
+                            <field name="first_name"/>
+                            <field name="cne"/>
+                            <field name="filiere_id"/>
+                            <field name="assignment_status"/>
+                        </group>
+                        <group string="Coordonnées &amp; Accès Odoo">
+                            <field name="partner_id"/>
+                            <field name="user_id"/>
+                            <field name="email"/>
+                            <field name="phone"/>
+                            <field name="academic_year"/>
+                            <field name="semester"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Relevé de notes" name="grades">
+                            <group>
+                                <field name="average_score"/>
+                                <field name="validated_count"/>
+                            </group>
+                            <field name="note_ids" readonly="1">
+                                <list>
+                                    <field name="grade_code"/>
+                                    <field name="module_id"/>
+                                    <field name="control_score"/>
+                                    <field name="exam_score"/>
+                                    <field name="final_score"/>
+                                    <field name="result_state" widget="badge" decoration-success="result_state == 'validated'" decoration-danger="result_state == 'failed'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ensiasd_student_search" model="ir.ui.view">
+        <field name="name">ensiasd.student.search</field>
+        <field name="model">ensiasd.student</field>
+        <field name="arch" type="xml">
+            <search string="Rechercher un étudiant">
+                <field name="student_code"/>
+                <field name="name"/>
+                <field name="filiere_id"/>
+                <filter string="MGSI" name="filter_mgsi" domain="[('filiere_code', '=', 'MGSI')]"/>
+                <filter string="Ingénierie Logicielle (IL)" name="filter_il" domain="[('filiere_code', '=', 'IL')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ensiasd_student" model="ir.actions.act_window">
+        <field name="name">Étudiants</field>
+        <field name="res_model">ensiasd.student</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

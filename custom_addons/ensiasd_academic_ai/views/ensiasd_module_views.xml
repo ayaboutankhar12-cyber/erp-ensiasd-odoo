@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ensiasd_module_list" model="ir.ui.view">
+        <field name="name">ensiasd.module.list</field>
+        <field name="model">ensiasd.module</field>
+        <field name="arch" type="xml">
+            <list string="Modules">
+                <field name="module_code_id"/>
+                <field name="official_code"/>
+                <field name="name"/>
+                <field name="filiere_id"/>
+                <field name="professor_id"/>
+                <field name="material_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ensiasd_module_form" model="ir.ui.view">
+        <field name="name">ensiasd.module.form</field>
+        <field name="model">ensiasd.module</field>
+        <field name="arch" type="xml">
+            <form string="Module académique">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Nom du module"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="module_code_id"/>
+                            <field name="official_code"/>
+                            <field name="filiere_id"/>
+                        </group>
+                        <group>
+                            <field name="professor_id"/>
+                            <field name="slide_channel_id"/>
+                            <field name="material_count"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Supports &amp; Résumés IA" name="materials">
+                            <field name="material_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="professor_id"/>
+                                    <field name="ai_provider"/>
+                                    <field name="state" widget="badge" decoration-success="state == 'generated'" decoration-danger="state == 'error'"/>
+                                    <field name="is_published"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Horaires" name="schedules">
+                            <field name="schedule_ids" readonly="1">
+                                <list>
+                                    <field name="day_of_week"/>
+                                    <field name="start_time"/>
+                                    <field name="end_time"/>
+                                    <field name="session_type"/>
+                                    <field name="student_group"/>
+                                    <field name="room"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ensiasd_module_search" model="ir.ui.view">
+        <field name="name">ensiasd.module.search</field>
+        <field name="model">ensiasd.module</field>
+        <field name="arch" type="xml">
+            <search string="Rechercher un module">
+                <field name="official_code"/>
+                <field name="name"/>
+                <field name="professor_id"/>
+                <filter string="MGSI" name="filter_mgsi" domain="[('filiere_code', '=', 'MGSI')]"/>
+                <filter string="IL" name="filter_il" domain="[('filiere_code', '=', 'IL')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ensiasd_module" model="ir.actions.act_window">
+        <field name="name">Modules</field>
+        <field name="res_model">ensiasd.module</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

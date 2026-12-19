@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Paramètres IA par défaut (aucune clé API stockée en clair dans le code ou XML) -->
+        <record id="param_ensiasd_ai_provider" model="ir.config_parameter">
+            <field name="key">ensiasd_ai.provider</field>
+            <field name="value">gemini</field>
+        </record>
+        <record id="param_ensiasd_ai_model" model="ir.config_parameter">
+            <field name="key">ensiasd_ai.model</field>
+            <field name="value">gemini-2.5-flash</field>
+        </record>
+        <record id="param_ensiasd_ai_ollama_url" model="ir.config_parameter">
+            <field name="key">ensiasd_ai.ollama_url</field>
+            <field name="value">http://localhost:11434/api/generate</field>
+        </record>
+        <record id="param_ensiasd_ai_timeout" model="ir.config_parameter">
+            <field name="key">ensiasd_ai.timeout</field>
+            <field name="value">45</field>
+        </record>
+        <record id="param_ensiasd_ai_max_chars" model="ir.config_parameter">
+            <field name="key">ensiasd_ai.max_chars</field>
+            <field name="value">24000</field>
+        </record>
+    </data>
+</odoo>

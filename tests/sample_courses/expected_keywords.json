@@ -1,0 +1,53 @@
+{
+  "M234_intro_ERP.txt": [
+    "base de données commune",
+    "intégration",
+    "modularité",
+    "Odoo",
+    "PostgreSQL",
+    "architecture à trois niveaux",
+    "ORM",
+    "migration des données",
+    "conduite du changement",
+    "70 %"
+  ],
+  "M232_scrum.md": [
+    "Product Owner",
+    "Scrum Master",
+    "sprint",
+    "backlog",
+    "daily scrum",
+    "rétrospective",
+    "story points",
+    "vélocité",
+    "burndown",
+    "5 sprints"
+  ],
+  "M233_bases_de_donnees.pdf": [
+    "ACID",
+    "isolation",
+    "MVCC",
+    "READ COMMITTED",
+    "index",
+    "B-tree",
+    "EXPLAIN ANALYZE",
+    "pg_dump",
+    "deadlock",
+    "90 %"
+  ],
+  "M237_1_transformation_digitale.docx": [
+    "technologies numériques",
+    "cloud",
+    "intelligence artificielle",
+    "quatre piliers",
+    "maturité",
+    "résistance au changement",
+    "dette technique",
+    "culture"
+  ],
+  "M237_python_scanne.pdf": [
+    "liste",
+    "tuple",
+    "dictionnaire"
+  ]
+}

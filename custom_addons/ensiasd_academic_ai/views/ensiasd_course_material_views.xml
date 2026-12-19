@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ensiasd_course_material_list" model="ir.ui.view">
+        <field name="name">ensiasd.course.material.list</field>
+        <field name="model">ensiasd.course.material</field>
+        <field name="arch" type="xml">
+            <list string="Supports de cours &amp; Résumés IA">
+                <field name="name"/>
+                <field name="filiere_id"/>
+                <field name="module_id"/>
+                <field name="professor_id"/>
+                <field name="ai_provider"/>
+                <field name="ai_model"/>
+                <field name="state" widget="badge" decoration-success="state == 'generated'" decoration-danger="state == 'error'" decoration-info="state == 'draft'"/>
+                <field name="is_published"/>
+                <field name="generated_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ensiasd_course_material_form" model="ir.ui.view">
+        <field name="name">ensiasd.course.material.form</field>
+        <field name="model">ensiasd.course.material</field>
+        <field name="arch" type="xml">
+            <form string="Support de cours &amp; Résumé IA">
+                <header>
+                    <button name="action_generate_ai_summary"
+                            type="object"
+                            string="Générer le résumé IA"
+                            class="btn-primary"
+                            groups="ensiasd_academic_ai.group_ensiasd_professor,ensiasd_academic_ai.group_ensiasd_admin"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,generated"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-danger" role="alert" invisible="state != 'error'">
+                        <strong>Erreur IA :</strong> <field name="error_message" nolabel="1"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Ex. Chapitre 1 - Architecture des ERP"/></h1>
+                    </div>
+                    <group>
+                        <group string="Rattachement académique">
+                            <field name="module_id"/>
+                            <field name="filiere_id"/>
+                            <field name="professor_id"/>
+                            <field name="slide_id"/>
+                            <field name="is_published"/>
+                        </group>
+                        <group string="Support &amp; Configuration IA">
+                            <field name="attachment_file" filename="attachment_filename"/>
+                            <field name="attachment_filename" invisible="1"/>
+                            <field name="ai_provider"/>
+                            <field name="ai_model"/>
+                            <field name="generated_at"/>
+                            <field name="generation_duration"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Résumé généré par IA" name="ai_summary_page">
+                            <field name="ai_summary" readonly="1"/>
+                        </page>
+                        <page string="Méthode &amp; Texte extrait" name="extracted_page" groups="ensiasd_academic_ai.group_ensiasd_professor,ensiasd_academic_ai.group_ensiasd_admin">
+                            <group>
+                                <field name="summary_method"/>
+                            </group>
+                            <field name="extracted_text" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ensiasd_course_material_search" model="ir.ui.view">
+        <field name="name">ensiasd.course.material.search</field>
+        <field name="model">ensiasd.course.material</field>
+        <field name="arch" type="xml">
+            <search string="Rechercher un support de cours">
+                <field name="name"/>
+                <field name="module_id"/>
+                <field name="professor_id"/>
+                <filter string="Résumés générés" name="filter_generated" domain="[('state', '=', 'generated')]"/>
+                <filter string="Publiés pour étudiants" name="filter_published" domain="[('is_published', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ensiasd_course_material" model="ir.actions.act_window">
+        <field name="name">Supports de cours &amp; Résumés IA</field>
+        <field name="res_model">ensiasd.course.material</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

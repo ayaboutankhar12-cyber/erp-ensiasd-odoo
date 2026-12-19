@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ensiasd_schedule_list" model="ir.ui.view">
+        <field name="name">ensiasd.schedule.list</field>
+        <field name="model">ensiasd.schedule</field>
+        <field name="arch" type="xml">
+            <list string="Horaires d'enseignement" decoration-warning="has_conflict">
+                <field name="schedule_code"/>
+                <field name="filiere_id"/>
+                <field name="module_id"/>
+                <field name="professor_id"/>
+                <field name="day_of_week"/>
+                <field name="start_time"/>
+                <field name="end_time"/>
+                <field name="session_type"/>
+                <field name="student_group"/>
+                <field name="room"/>
+                <field name="has_conflict" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ensiasd_schedule_form" model="ir.ui.view">
+        <field name="name">ensiasd.schedule.form</field>
+        <field name="model">ensiasd.schedule</field>
+        <field name="arch" type="xml">
+            <form string="Séance d'enseignement">
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not has_conflict">
+                        Chevauchement détecté sur le professeur ou la salle pour ce créneau.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="schedule_code"/>
+                            <field name="module_id"/>
+                            <field name="filiere_id"/>
+                            <field name="professor_id"/>
+                            <field name="calendar_event_id"/>
+                        </group>
+                        <group>
+                            <field name="day_of_week"/>
+                            <field name="start_time"/>
+                            <field name="end_time"/>
+                            <field name="session_type"/>
+                            <field name="student_group"/>
+                            <field name="room"/>
+                            <field name="academic_year"/>
+                            <field name="semester"/>
+                            <field name="has_conflict" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ensiasd_schedule_search" model="ir.ui.view">
+        <field name="name">ensiasd.schedule.search</field>
+        <field name="model">ensiasd.schedule</field>
+        <field name="arch" type="xml">
+            <search string="Rechercher un horaire">
+                <field name="module_id"/>
+                <field name="professor_id"/>
+                <field name="room"/>
+                <filter string="CM" name="filter_cm" domain="[('session_type', '=', 'CM')]"/>
+                <filter string="TD" name="filter_td" domain="[('session_type', '=', 'TD')]"/>
+                <filter string="TP" name="filter_tp" domain="[('session_type', '=', 'TP')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ensiasd_schedule" model="ir.actions.act_window">
+        <field name="name">Horaires d'enseignement</field>
+        <field name="res_model">ensiasd.schedule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

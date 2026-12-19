@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_ensiasd_root"
+              name="ENSIASD Scolarité &amp; IA"
+              sequence="25"
+              groups="ensiasd_academic_ai.group_ensiasd_student,ensiasd_academic_ai.group_ensiasd_professor,ensiasd_academic_ai.group_ensiasd_admin"/>
+
+    <menuitem id="menu_ensiasd_academic"
+              name="Organisation Académique"
+              parent="menu_ensiasd_root"
+              sequence="10"/>
+
+    <menuitem id="menu_ensiasd_filiere"
+              name="Filières"
+              parent="menu_ensiasd_academic"
+              action="action_ensiasd_filiere"
+              sequence="10"/>
+
+    <menuitem id="menu_ensiasd_module"
+              name="Modules"
+              parent="menu_ensiasd_academic"
+              action="action_ensiasd_module"
+              sequence="20"/>
+
+    <menuitem id="menu_ensiasd_student"
+              name="Étudiants"
+              parent="menu_ensiasd_academic"
+              action="action_ensiasd_student"
+              sequence="30"/>
+
+    <menuitem id="menu_ensiasd_professor"
+              name="Professeurs"
+              parent="menu_ensiasd_academic"
+              action="action_ensiasd_professor"
+              sequence="40"/>
+
+    <menuitem id="menu_ensiasd_planning"
+              name="Emplois du temps &amp; Évaluations"
+              parent="menu_ensiasd_root"
+              sequence="20"/>
+
+    <menuitem id="menu_ensiasd_schedule"
+              name="Horaires d'enseignement"
+              parent="menu_ensiasd_planning"
+              action="action_ensiasd_schedule"
+              sequence="10"/>
+
+    <menuitem id="menu_ensiasd_controls"
+              name="Contrôles continus"
+              parent="menu_ensiasd_planning"
+              action="action_ensiasd_controls"
+              sequence="20"/>
+
+    <menuitem id="menu_ensiasd_exams"
+              name="Examens finaux (Simulés)"
+              parent="menu_ensiasd_planning"
+              action="action_ensiasd_exams"
+              sequence="30"/>
+
+    <menuitem id="menu_ensiasd_grades_menu"
+              name="Notes &amp; Résultats"
+              parent="menu_ensiasd_root"
+              sequence="30"/>
+
+    <menuitem id="menu_ensiasd_grade"
+              name="Notes (Seuil 12/20)"
+              parent="menu_ensiasd_grades_menu"
+              action="action_ensiasd_grade"
+              sequence="10"/>
+
+    <menuitem id="menu_ensiasd_ai_menu"
+              name="Cours &amp; Résumés IA"
+              parent="menu_ensiasd_root"
+              sequence="40"/>
+
+    <menuitem id="menu_ensiasd_course_material"
+              name="Supports &amp; Résumés IA"
+              parent="menu_ensiasd_ai_menu"
+              action="action_ensiasd_course_material"
+              sequence="10"/>
+</odoo>

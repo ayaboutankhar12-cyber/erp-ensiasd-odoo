@@ -1,0 +1,32 @@
+# Environnements virtuels et caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+
+# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+odoo.conf
+*.key
+
+# Sauvegardes et bases de donnees
+backups/
+*.dump
+*.sql
+*.bak
+filestore/
+
+# Donnees sensibles generees localement
+data/quality_reports/comptes_crees.csv
+
+# Fichiers temporaires et IDE
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+~$*.xlsx

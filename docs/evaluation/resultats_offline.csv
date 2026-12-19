@@ -1,0 +1,6 @@
+﻿cours;fournisseur;modele;statut;caracteres_source;tronque;caracteres_resume;compression_%;notions_attendues;notions_retrouvees;couverture_%;notions_manquantes;chiffres_absents_du_source;duree_s;erreur
+M234_intro_ERP.txt;offline;baseline-extractive;OK;2866;non;959;33.5;10;8;80.0;"modularité; 70 %";;0.001;
+M232_scrum.md;offline;baseline-extractive;OK;2299;non;742;32.3;10;4;40.0;"Product Owner; daily scrum; rétrospective; story points; burndown; 5 sprints";;0.001;
+M233_bases_de_donnees.pdf;offline;baseline-extractive;OK;2100;non;524;25.0;10;4;40.0;"ACID; isolation; MVCC; pg_dump; deadlock; 90 %";;0.001;
+M237_1_transformation_digitale.docx;offline;baseline-extractive;OK;1443;non;1130;78.3;8;6;75.0;"quatre piliers; maturité";;0.0;
+M237_python_scanne.pdf;offline;baseline-extractive;ERREUR;;;;;;;;;;;Aucun texte exploitable n'a pu être extrait de ce document (PDF scanné ou vide).

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ensiasd_assessment_list" model="ir.ui.view">
+        <field name="name">ensiasd.assessment.list</field>
+        <field name="model">ensiasd.assessment</field>
+        <field name="arch" type="xml">
+            <list string="Contrôles et Examens">
+                <field name="assessment_code"/>
+                <field name="assessment_type"/>
+                <field name="filiere_id"/>
+                <field name="module_id"/>
+                <field name="date"/>
+                <field name="start_time"/>
+                <field name="end_time"/>
+                <field name="room"/>
+                <field name="responsible_professor_id"/>
+                <field name="supervisor_professor_id"/>
+                <field name="data_status" widget="badge" decoration-warning="data_status == 'simulated'" decoration-info="data_status != 'simulated'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ensiasd_assessment_form" model="ir.ui.view">
+        <field name="name">ensiasd.assessment.form</field>
+        <field name="model">ensiasd.assessment</field>
+        <field name="arch" type="xml">
+            <form string="Évaluation (Contrôle / Examen)">
+                <sheet>
+                    <group>
+                        <group string="Identification">
+                            <field name="assessment_code"/>
+                            <field name="assessment_type"/>
+                            <field name="module_id"/>
+                            <field name="filiere_id"/>
+                            <field name="official_code"/>
+                        </group>
+                        <group string="Planification &amp; Traçabilité">
+                            <field name="date"/>
+                            <field name="start_time"/>
+                            <field name="end_time"/>
+                            <field name="room"/>
+                            <field name="responsible_professor_id"/>
+                            <field name="supervisor_professor_id"/>
+                            <field name="data_status"/>
+                            <field name="source_note"/>
+                            <field name="calendar_event_id"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ensiasd_assessment_search" model="ir.ui.view">
+        <field name="name">ensiasd.assessment.search</field>
+        <field name="model">ensiasd.assessment</field>
+        <field name="arch" type="xml">
+            <search string="Rechercher une évaluation">
+                <field name="assessment_code"/>
+                <field name="module_id"/>
+                <filter string="Contrôles continus" name="filter_controls" domain="[('assessment_type', '=', 'control')]"/>
+                <filter string="Examens finaux (Simulés)" name="filter_exams" domain="[('assessment_type', '=', 'exam')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ensiasd_controls" model="ir.actions.act_window">
+        <field name="name">Contrôles continus</field>
+        <field name="res_model">ensiasd.assessment</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('assessment_type', '=', 'control')]</field>
+        <field name="context">{'default_assessment_type': 'control'}</field>
+    </record>
+
+    <record id="action_ensiasd_exams" model="ir.actions.act_window">
+        <field name="name">Examens finaux (Simulés)</field>
+        <field name="res_model">ensiasd.assessment</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('assessment_type', '=', 'exam')]</field>
+        <field name="context">{'default_assessment_type': 'exam', 'default_data_status': 'simulated'}</field>
+    </record>
+</odoo>

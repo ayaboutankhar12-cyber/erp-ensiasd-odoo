@@ -1,0 +1,27 @@
+id,name,model_id,group_id/id,operation,domain
+access_ensiasd_filiere_student,ensiasd.filiere.student,ensiasd.filiere,ensiasd_academic_ai.group_ensiasd_student,r,
+access_ensiasd_filiere_prof,ensiasd.filiere.prof,ensiasd.filiere,ensiasd_academic_ai.group_ensiasd_professor,r,
+access_ensiasd_filiere_admin,ensiasd.filiere.admin,ensiasd.filiere,ensiasd_academic_ai.group_ensiasd_admin,crud,
+access_ensiasd_student_student,ensiasd.student.student,ensiasd.student,ensiasd_academic_ai.group_ensiasd_student,r,"[('user_id', '=', user.id)]"
+access_ensiasd_student_prof,ensiasd.student.prof,ensiasd.student,ensiasd_academic_ai.group_ensiasd_professor,r,
+access_ensiasd_student_admin,ensiasd.student.admin,ensiasd.student,ensiasd_academic_ai.group_ensiasd_admin,crud,
+access_ensiasd_professor_student,ensiasd.professor.student,ensiasd.professor,ensiasd_academic_ai.group_ensiasd_student,r,
+access_ensiasd_professor_prof,ensiasd.professor.prof,ensiasd.professor,ensiasd_academic_ai.group_ensiasd_professor,r,
+access_ensiasd_professor_admin,ensiasd.professor.admin,ensiasd.professor,ensiasd_academic_ai.group_ensiasd_admin,crud,
+access_ensiasd_module_student,ensiasd.module.student,ensiasd.module,ensiasd_academic_ai.group_ensiasd_student,r,"[('filiere_id.student_ids.user_id', 'in', [user.id])]"
+access_ensiasd_module_prof_r,ensiasd.module.prof.r,ensiasd.module,ensiasd_academic_ai.group_ensiasd_professor,r,
+access_ensiasd_module_prof_u,ensiasd.module.prof.u,ensiasd.module,ensiasd_academic_ai.group_ensiasd_professor,u,"[('professor_id.user_id', '=', user.id)]"
+access_ensiasd_module_admin,ensiasd.module.admin,ensiasd.module,ensiasd_academic_ai.group_ensiasd_admin,crud,
+access_ensiasd_schedule_student,ensiasd.schedule.student,ensiasd.schedule,ensiasd_academic_ai.group_ensiasd_student,r,"[('filiere_id.student_ids.user_id', 'in', [user.id])]"
+access_ensiasd_schedule_prof,ensiasd.schedule.prof,ensiasd.schedule,ensiasd_academic_ai.group_ensiasd_professor,r,
+access_ensiasd_schedule_admin,ensiasd.schedule.admin,ensiasd.schedule,ensiasd_academic_ai.group_ensiasd_admin,crud,
+access_ensiasd_assessment_student,ensiasd.assessment.student,ensiasd.assessment,ensiasd_academic_ai.group_ensiasd_student,r,"[('filiere_id.student_ids.user_id', 'in', [user.id])]"
+access_ensiasd_assessment_prof,ensiasd.assessment.prof,ensiasd.assessment,ensiasd_academic_ai.group_ensiasd_professor,r,
+access_ensiasd_assessment_admin,ensiasd.assessment.admin,ensiasd.assessment,ensiasd_academic_ai.group_ensiasd_admin,crud,
+access_ensiasd_grade_student,ensiasd.grade.student,ensiasd.grade,ensiasd_academic_ai.group_ensiasd_student,r,"[('student_id.user_id', '=', user.id)]"
+access_ensiasd_grade_prof,ensiasd.grade.prof,ensiasd.grade,ensiasd_academic_ai.group_ensiasd_professor,cru,"[('module_id.professor_id.user_id', '=', user.id)]"
+access_ensiasd_grade_admin,ensiasd.grade.admin,ensiasd.grade,ensiasd_academic_ai.group_ensiasd_admin,crud,
+access_ensiasd_material_student,ensiasd.course.material.student,ensiasd.course.material,ensiasd_academic_ai.group_ensiasd_student,r,"['&', ('is_published', '=', True), ('filiere_id.student_ids.user_id', 'in', [user.id])]"
+access_ensiasd_material_prof_r,ensiasd.course.material.prof.r,ensiasd.course.material,ensiasd_academic_ai.group_ensiasd_professor,r,
+access_ensiasd_material_prof_cud,ensiasd.course.material.prof.cud,ensiasd.course.material,ensiasd_academic_ai.group_ensiasd_professor,cud,"[('module_id.professor_id.user_id', '=', user.id)]"
+access_ensiasd_material_admin,ensiasd.course.material.admin,ensiasd.course.material,ensiasd_academic_ai.group_ensiasd_admin,crud,

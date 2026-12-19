@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ensiasd_professor_list" model="ir.ui.view">
+        <field name="name">ensiasd.professor.list</field>
+        <field name="model">ensiasd.professor</field>
+        <field name="arch" type="xml">
+            <list string="Professeurs">
+                <field name="prof_code"/>
+                <field name="name"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="filiere_ids" widget="many2many_tags"/>
+                <field name="module_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ensiasd_professor_form" model="ir.ui.view">
+        <field name="name">ensiasd.professor.form</field>
+        <field name="model">ensiasd.professor</field>
+        <field name="arch" type="xml">
+            <form string="Professeur">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Nom complet"/></h1>
+                    </div>
+                    <group>
+                        <group string="Identité">
+                            <field name="prof_code"/>
+                            <field name="last_name"/>
+                            <field name="first_name"/>
+                            <field name="filiere_ids" widget="many2many_tags"/>
+                        </group>
+                        <group string="Liaison RH &amp; Coordonnées">
+                            <field name="employee_id"/>
+                            <field name="partner_id"/>
+                            <field name="user_id"/>
+                            <field name="email"/>
+                            <field name="phone"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Modules enseignés" name="modules">
+                            <field name="module_ids" readonly="1">
+                                <list>
+                                    <field name="module_code_id"/>
+                                    <field name="official_code"/>
+                                    <field name="name"/>
+                                    <field name="filiere_id"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ensiasd_professor" model="ir.actions.act_window">
+        <field name="name">Professeurs</field>
+        <field name="res_model">ensiasd.professor</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

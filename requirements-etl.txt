@@ -1,0 +1,9 @@
+# Dépendances pour les scripts (génération, nettoyage, import Odoo, évaluation IA, rapport)
+pandas>=2.2.0
+openpyxl>=3.1.2
+requests>=2.31.0
+pypdf>=4.0.0
+python-docx>=1.1.0
+reportlab>=4.0
+matplotlib>=3.8
+pillow>=10.0
